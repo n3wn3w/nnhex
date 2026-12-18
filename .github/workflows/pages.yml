@@ -1,0 +1,69 @@
+name: Sync AramHex data and deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every 15 minutes, offset from the top of the hour to avoid peak load.
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore cached data snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: site/data
+          key: aramhex-data-${{ github.run_id }}
+          restore-keys: |
+            aramhex-data-
+
+      - name: Sync upstream AramHex aggregate data
+        id: sync
+        continue-on-error: true
+        run: python -X utf8 scripts/sync_data.py
+
+      - name: Save validated data snapshot to cache
+        if: steps.sync.outcome == 'success' && steps.sync.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: site/data
+          key: aramhex-data-seq${{ steps.sync.outputs.seq }}-${{ github.run_id }}
+
+      - name: Report sync failure (old snapshot will be deployed if cached)
+        if: steps.sync.outcome != 'success'
+        run: echo "::warning::Upstream sync failed; deploying the previously cached snapshot if available."
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
