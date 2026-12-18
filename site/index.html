@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="海克斯大乱斗（ARAM Mayhem）英雄胜率、海克斯强化、出装数据镜像。数据来源 AramHex（CC BY-NC 4.0），非官方。">
+  <title>海克斯大乱斗数据 · AramHex 镜像</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/heroes">
+        <span class="brand-mark">海</span>
+        <span class="brand-text">
+          <strong>海克斯大乱斗数据</strong>
+          <small>AramHex 数据镜像 · 非官方</small>
+        </span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#/heroes" data-nav="heroes">英雄榜</a>
+        <a href="#/augments" data-nav="augments">海克斯榜</a>
+        <a href="#/about" data-nav="about">数据说明</a>
+      </nav>
+    </div>
+    <div class="statbar" id="statbar"></div>
+  </header>
+
+  <main id="app" class="app">
+    <div class="panel"><div class="loading">正在加载数据…</div></div>
+  </main>
+
+  <footer class="footer">
+    <p>数据来源：<a href="https://github.com/czgreat/aramhex" target="_blank" rel="noopener">AramHex</a>（<a href="https://github.com/czgreat/aramhex-data" target="_blank" rel="noopener">aramhex-data</a>），统计结果按 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> 许可使用；本站为非官方镜像，仅作同步与展示，不用于商业用途，与 Riot Games、腾讯无关。</p>
+    <p id="footerSync" class="footer-sync"></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
